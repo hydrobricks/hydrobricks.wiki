@@ -45,3 +45,8 @@ Test Python wheels locally:
 import hydrobricks as hb
 help(hb.Parameter)
 ```
+
+Install while developing
+```shell
+.\venv\Scripts\pip.exe install -e ..
+```
