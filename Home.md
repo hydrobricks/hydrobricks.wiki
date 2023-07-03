@@ -33,7 +33,7 @@ Get or build debug libraries:
 ```shell
 mkdir cmake-build-debug
 cd cmake-build-debug
-conan install .. -s build_type=Debug -s compiler.runtime=MDd --build=missing -pr:b=default
+conan install .. -s build_type=Debug --build=missing -pr:b=default
 ```
 
 ## Build with CMake
