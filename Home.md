@@ -1,11 +1,71 @@
 # How to build hydrobricks
 
-To build hydrobricks, you need:
+If you want to build the Python wheel (including the C++ core), follow the instructions of the first section. If you want to build the C++ core only, follow the instructions of the second section.
+
+## Build the Python wheel
+
+To build hydrobricks wheel, you need:
+* Python 3
+* Docker
+
+If you haven't installed docker, you can install [Docker Desktop](https://www.docker.com/products/docker-desktop/) on Windows, or follow these instructions on Linux (example for Ubuntu):
+```shell
+sudo snap install docker
+
+# Allow your user to user docker (you might need to reboot)
+sudo groupadd docker
+sudo usermod -aG docker ${USER}
+```
+
+Create a Python virtual environment and activate it
+```shell
+python -m venv ~/venv_hb
+source ~/venv_hb/bin/activate
+```
+
+Install cibuildwheel
+```shell
+pip install cibuildwheel
+```
+
+Install cibuildwheel
+```shell
+pip install cibuildwheel
+```
+
+Build hydrobricks for your Python version (``python --version``). For example, for Python 3.11 under Linux:
+```shell
+cd hydrobricks
+cibuildwheel --only cp311-manylinux_x86_64
+```
+
+You can also build it for Windows:
+```shell
+# Selecting the platform
+cibuildwheel --platform windows
+# Selecting a specific target:
+cibuildwheel --only cp38-win_amd64
+```
+
+Test Python wheels locally:
+```shell
+import hydrobricks as hb
+help(hb.Parameter)
+```
+
+Install while developing
+```shell
+~/venv_hb/Scripts/pip install -e ..
+```
+
+## Build the C++ core only
+
+To build hydrobricks core, you need:
 * A C++ compiler (GCC, Visual Studio)
 * CMake
 * Python 3
 
-## Dependencies
+### Dependencies
 
 Get Conan package manager (v1) and setup the default profile:
 ```shell
@@ -36,36 +96,10 @@ cd cmake-build-debug
 conan install .. -s build_type=Debug --build=missing -pr:b=default
 ```
 
-## Build with CMake
+### Build with CMake
 
 Configure and build (set the desired build type: Debug or Release, for example):
 ```
 cmake .. -DCMAKE_BUILD_TYPE=Debug
 cmake --build . --config Debug
-```
-
-Install the Python module in “editable” mode
-```
-pip install -e .
-```
-
-## Build Python wheels
-
-Build Python wheels locally:
-```shell
-# Selecting the platform
-cibuildwheel --platform windows
-# Selecting a specific target:
-cibuildwheel --only cp38-win_amd64
-```
-
-Test Python wheels locally:
-```shell
-import hydrobricks as hb
-help(hb.Parameter)
-```
-
-Install while developing
-```shell
-.\venv\Scripts\pip.exe install -e ..
 ```
