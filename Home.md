@@ -13,6 +13,21 @@ Install requirements:
 pip install wheel setuptools
 ```
 
+Get Conan package manager (v1) and setup the default profile:
+```shell
+pip install conan==1.*
+conan profile new default --detect
+
+# On Linux:
+conan profile update settings.compiler.libcxx=libstdc++11 default
+```
+
+Add GitLab as a remote and set additional options:
+```shell
+conan remote add gitlab https://gitlab.com/api/v4/packages/conan
+conan config set general.revisions_enabled=1
+```
+
 From the hydrobricks/python directory:
 
 ```shell
