@@ -1,8 +1,26 @@
 # How to build hydrobricks
 
-If you want to build the Python wheel (including the C++ core), follow the instructions of the first section. If you want to build the C++ core only, follow the instructions of the second section.
+If you want to build the Python module or wheel (including the C++ core), follow the instructions of the first sections. If you want to build the C++ core only, follow the instructions of the last section.
 
-## Python wheel using cibuildwheel
+## Python module, locally
+
+To build hydrobricks, you need:
+* Python 3
+* CMake
+
+Install requirements:
+```shell
+pip install wheel setuptools
+```
+
+From the hydrobricks/python directory:
+
+```shell
+pip install -e ..
+```
+
+
+## Python wheel, using cibuildwheel
 
 To build hydrobricks wheel, you need:
 * Python 3
