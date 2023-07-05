@@ -2,7 +2,7 @@
 
 If you want to build the Python wheel (including the C++ core), follow the instructions of the first section. If you want to build the C++ core only, follow the instructions of the second section.
 
-## Build the Python wheel using cibuildwheel
+## Python wheel using cibuildwheel
 
 To build hydrobricks wheel, you need:
 * Python 3
@@ -47,7 +47,7 @@ cibuildwheel --platform windows
 cibuildwheel --only cp38-win_amd64
 ```
 
-## Build the C++ core only
+## C++ core only
 
 To build hydrobricks core, you need:
 * A C++ compiler (GCC, Visual Studio)
