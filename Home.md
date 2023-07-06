@@ -44,6 +44,12 @@ From the hydrobricks directory:
 pip install -e .
 ```
 
+Test the package:
+```shell
+pip install -r python/requirements.txt
+pytest ./python/tests/
+```
+
 
 ## Build a Python wheel with cibuildwheel
 
