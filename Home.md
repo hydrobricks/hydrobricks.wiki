@@ -5,15 +5,16 @@ If you want to build the Python module or wheel (including the C++ core), follow
 ## Python module, locally
 
 To build hydrobricks, you need:
-* Python 3
+* A C++ compiler (GCC, Visual Studio)
 * CMake
+* Python 3
 
 Install requirements:
 ```shell
 pip install wheel setuptools
 ```
 
-Get Conan package manager (v1) and setup the default profile:
+Get Conan package manager (v1; not in a virtual environment!) and setup the default profile:
 ```shell
 pip install conan==1.*
 conan profile new default --detect
@@ -28,10 +29,16 @@ conan remote add gitlab https://gitlab.com/api/v4/packages/conan
 conan config set general.revisions_enabled=1
 ```
 
-From the hydrobricks/python directory:
+Create a Python virtual environment and activate it
+```shell
+python -m venv ~/venv_hb
+source ~/venv_hb/bin/activate
+```
+
+From the hydrobricks directory:
 
 ```shell
-pip install -e ..
+pip install -e .
 ```
 
 
