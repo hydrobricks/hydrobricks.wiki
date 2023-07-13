@@ -17,7 +17,7 @@ Install requirements:
 pip install wheel setuptools
 ```
 
-Get Conan package manager (v1; not in a virtual environment!) and setup the default profile:
+Get Conan package manager (v1; install somewhere where the build process can find it) and setup the default profile:
 ```shell
 pip install conan==1.*
 conan profile new default --detect
