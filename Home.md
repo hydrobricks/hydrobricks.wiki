@@ -20,7 +20,7 @@ pip install wheel setuptools
 Get Conan package manager (v1; install somewhere where the build process can find it) and setup the default profile:
 ```shell
 pip install conan==1.*
-conan profile new default --detect
+conan profile new default --detect --force
 
 # On Linux:
 conan profile update settings.compiler.libcxx=libstdc++11 default
