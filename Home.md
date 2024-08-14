@@ -35,7 +35,10 @@ conan config set general.revisions_enabled=1
 Create a Python virtual environment and activate it
 ```shell
 python -m venv ~/venv_hb
+# On Linux:
 source ~/venv_hb/bin/activate
+# On Windows
+source ~\venv_hb\Scripts\activate
 ```
 
 From the hydrobricks directory:
